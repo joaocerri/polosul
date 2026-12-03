@@ -61,26 +61,54 @@ digita à mão. O foco vai direto ao campo "Número".
 - `/sitemap.xml` gerado com todas as rotas e produtos
 - `/llms.txt` no padrão [llmstxt.org](https://llmstxt.org)
 
-## Deploy no GitHub Pages
+## Como funciona a URL (basePath)
 
-O site é um export estático publicado em
-`https://<usuario>.github.io/<repo>` via GitHub Actions.
+O site é um **export estático** (pasta `out/`). Onde a URL base fica depende de
+onde você hospeda — é controlado pela variável `BASE_PATH` no build:
 
-1. Já existe o workflow `.github/workflows/deploy.yml`.
-2. No GitHub, vá em **Settings → Pages** e em **Build and deployment → Source**
-   escolha **GitHub Actions**.
-3. Faça push na branch `main`. O Actions roda `npm ci` + `npm run build` e
-   publica a pasta `out/`.
-4. O site fica em `https://<usuario>.github.io/<repo>/`.
+| Destino | URL | `BASE_PATH` no build |
+| --- | --- | --- |
+| Hospedagem na **raiz** (Netlify, Vercel, Hostinger, S3, domínio próprio) | `seudominio.com/` | vazio (padrão) |
+| GitHub Pages de projeto | `usuario.github.io/polosul/` | `/polosul` |
+| Subpasta qualquer | `site.com/pasta/` | `/pasta` |
 
-> **basePath:** como o Pages serve em subpasta (`/<repo>`), o `next.config.mjs`
-> aplica `basePath`/`assetPrefix` iguais ao nome do repositório. O padrão é
-> `polosul` — se o repo tiver outro nome, altere a constante `repo` no
-> `next.config.mjs`.
+O padrão é **vazio** (raiz) — ideal para upload direto.
 
-**Domínio próprio:** em **Settings → Pages → Custom domain** informe o domínio,
-ajuste `url`/`NEXT_PUBLIC_SITE_URL` e zere o `basePath` (deixe `repo = ""`),
-pois um domínio próprio serve na raiz.
+## Opção A — Upload manual (qualquer hospedagem)
+
+Serve o site na raiz do domínio. Nenhum basePath.
+
+```bash
+npm install
+npm run build        # gera a pasta out/
+```
+
+Suba **o conteúdo de `out/`** para a raiz do seu servidor/hospedagem
+(ou arraste a pasta no Netlify Drop, etc.). Pronto.
+
+Se o host for uma **subpasta** (ex: `site.com/loja/`), faça o build assim:
+
+```bash
+# Windows PowerShell
+$env:BASE_PATH="/loja"; npm run build
+# Linux/macOS
+BASE_PATH=/loja npm run build
+```
+
+## Opção B — GitHub Pages (automático)
+
+Publica em `https://<usuario>.github.io/<repo>/` via GitHub Actions.
+
+1. O workflow `.github/workflows/deploy.yml` já define `BASE_PATH=/polosul`.
+2. Em **Settings → Pages → Source**, escolha **GitHub Actions**.
+3. Push na branch `main` → o Actions faz o build e publica.
+
+> Repo com outro nome? Troque `/polosul` pelo nome no `env: BASE_PATH` do
+> workflow.
+
+**Domínio próprio:** no Pages, em **Custom domain**, informe o domínio e
+remova o `BASE_PATH` do workflow (domínio próprio serve na raiz). Ajuste
+também `NEXT_PUBLIC_SITE_URL`.
 
 Após o deploy, confira:
 `/`, `/catalogo/`, `/llms.txt`, `/sitemap.xml`, `/robots.txt` e um produto.
