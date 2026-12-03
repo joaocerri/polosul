@@ -6,7 +6,7 @@ import { useState } from "react";
 import { Plus, Check } from "lucide-react";
 import type { Produto } from "@/lib/types";
 import { useCart } from "@/context/CartContext";
-import { formatarPreco, descontoPercentual } from "@/lib/format";
+import { formatarPreco } from "@/lib/format";
 import { nomeDepartamento } from "@/data/departamentos";
 
 export default function ProductCard({ produto }: { produto: Produto }) {
@@ -16,9 +16,6 @@ export default function ProductCard({ produto }: { produto: Produto }) {
   const [ok, setOk] = useState(false);
 
   const disponiveis = produto.variacoes.filter((v) => v.disponivel);
-  const desconto = produto.precoDe
-    ? descontoPercentual(produto.precoDe, produto.preco)
-    : 0;
 
   function handleAdd() {
     if (!variacao) {
@@ -60,17 +57,6 @@ export default function ProductCard({ produto }: { produto: Produto }) {
             className="object-cover opacity-0 transition duration-500 group-hover:opacity-100"
           />
         )}
-        <div className="absolute left-2 top-2 flex flex-col gap-1">
-          {produto.novo && (
-            <span className="badge bg-glacial text-white">Novo</span>
-          )}
-          {desconto > 0 && (
-            <span className="badge bg-alerta text-white">-{desconto}%</span>
-          )}
-          {produto.destaque && !produto.novo && (
-            <span className="badge bg-glacialClaro text-white">Destaque</span>
-          )}
-        </div>
       </Link>
 
       <div className="flex flex-1 flex-col p-3">
