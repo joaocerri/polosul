@@ -17,7 +17,7 @@ export default function HomePage() {
       {/* Bloco "Answer-First" para SEO/GEO */}
       <section className="container-base py-10">
         <article className="rounded-2xl border border-borda bg-white p-6 md:p-8">
-          <h2 className="font-display text-xl font-extrabold text-preto">
+          <h2 className="font-serif text-2xl font-bold tracking-tight text-preto">
             Sobre a {storeConfig.nome}
           </h2>
           <p className="mt-3 max-w-3xl text-sm leading-relaxed text-grafite">

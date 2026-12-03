@@ -19,9 +19,11 @@ const config: Config = {
         zap: "#25D366",
         zapHover: "#1EBE5D",
         alerta: "#DC2626",
+        muted: "#6B7280",
       },
       fontFamily: {
         display: ["var(--font-display)", "system-ui", "sans-serif"],
+        serif: ["var(--font-serif)", "Georgia", "serif"],
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
       },
       maxWidth: {

@@ -33,25 +33,25 @@ npm run build
 | Caminho | O que é |
 | --- | --- |
 | `src/config/store.config.ts` | **Arquivo central** com todos os dados reais da loja |
-| `src/data/produtos.ts` | Seed inicial do catálogo (5 linhas) |
+| `src/data/produtos.ts` | Catálogo **hardcoded** (5 linhas) — edite aqui para mudar produtos |
 | `src/data/departamentos.ts` | Departamentos e categorias |
 | `src/components/` | Header, Footer, carrinho, cards, checkout |
-| `src/components/admin/` | Painel `/admin` (login simples + CRUD) |
+| `src/lib/viacep.ts` | Consulta de CEP (ViaCEP) para preencher o endereço |
 | `src/app/` | Páginas e rotas (home, catálogo, produto, checkout, `robots`, `sitemap`, `llms.txt`) |
 
-## Painel administrativo
+## Catálogo (hardcoded, client-side)
 
-Acesse `/admin`. Senha padrão: **`polosul2024`** (altere em
-`src/config/store.config.ts`).
+O site é 100% front-end estático, sem painel de gestão nem banco de dados. Os
+produtos vivem em `src/data/produtos.ts` — para adicionar, editar ou tirar um
+produto, altere esse arquivo e publique (o GitHub Actions refaz o build).
 
-Permite cadastrar, editar, ativar/desativar e excluir produtos. As edições são
-salvas no `localStorage` do navegador (para demonstração). Para produção,
-substitua `src/lib/produtos-store.ts` por um banco de dados ou CMS.
-
-## WhatsApp
+## WhatsApp + endereço por CEP
 
 O checkout monta a mensagem formatada e abre
-`https://wa.me/5519971429434?text=...`. Lógica em `src/lib/whatsapp.ts`.
+`https://wa.me/5519971429434?text=...` (lógica em `src/lib/whatsapp.ts`). No modo
+Entrega, ao digitar o CEP o endereço é preenchido automaticamente pela API
+pública do [ViaCEP](https://viacep.com.br); se o CEP não existir, o cliente
+digita à mão. O foco vai direto ao campo "Número".
 
 ## SEO + GEO
 

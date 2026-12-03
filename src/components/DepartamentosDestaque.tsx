@@ -4,10 +4,10 @@ import { departamentos } from "@/data/departamentos";
 export default function DepartamentosDestaque() {
   return (
     <section className="container-base py-12">
-      <h2 className="font-display text-2xl font-extrabold text-preto">
+      <h2 className="font-serif text-3xl font-bold tracking-tight text-preto">
         Navegue por departamento
       </h2>
-      <p className="mt-1 text-sm text-gray-500">
+      <p className="mt-2 text-sm text-muted">
         Encontre rápido o que procura entre as cinco linhas da loja.
       </p>
       <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-5">

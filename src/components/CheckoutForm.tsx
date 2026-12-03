@@ -2,11 +2,19 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useState } from "react";
-import { MessageCircle, Store, Truck, ShoppingBag } from "lucide-react";
+import { useRef, useState } from "react";
+import {
+  MessageCircle,
+  Store,
+  Truck,
+  ShoppingBag,
+  Loader2,
+  CheckCircle2,
+} from "lucide-react";
 import { useCart } from "@/context/CartContext";
 import { formatarPreco, gerarCodigoPedido } from "@/lib/format";
 import { montarMensagemPedido } from "@/lib/whatsapp";
+import { buscarCep, formatarCep, soDigitos } from "@/lib/viacep";
 import { storeConfig } from "@/config/store.config";
 import type {
   DadosCheckout,
@@ -30,11 +38,46 @@ export default function CheckoutForm() {
   const [rua, setRua] = useState("");
   const [numero, setNumero] = useState("");
   const [bairro, setBairro] = useState("");
+  const [cidade, setCidade] = useState("");
+  const [uf, setUf] = useState("");
   const [complemento, setComplemento] = useState("");
+  const [cepStatus, setCepStatus] = useState<
+    "idle" | "buscando" | "ok" | "erro"
+  >("idle");
   const [formaPagamento, setFormaPagamento] = useState<FormaPagamento>("PIX");
   const [trocoPara, setTrocoPara] = useState("");
   const [observacoes, setObservacoes] = useState("");
   const [erros, setErros] = useState<Record<string, string>>({});
+  const numeroRef = useRef<HTMLInputElement>(null);
+  const abortRef = useRef<AbortController | null>(null);
+
+  async function onCepChange(valor: string) {
+    const fmt = formatarCep(valor);
+    setCep(fmt);
+    setErros((e) => ({ ...e, cep: "" }));
+    const digitos = soDigitos(fmt);
+    if (digitos.length !== 8) {
+      setCepStatus("idle");
+      return;
+    }
+    abortRef.current?.abort();
+    const ctrl = new AbortController();
+    abortRef.current = ctrl;
+    setCepStatus("buscando");
+    const end = await buscarCep(digitos, ctrl.signal);
+    if (ctrl.signal.aborted) return;
+    if (!end) {
+      setCepStatus("erro");
+      return;
+    }
+    setRua(end.rua);
+    setBairro(end.bairro);
+    setCidade(end.cidade);
+    setUf(end.estado);
+    setCepStatus("ok");
+    // Com o endereço preenchido, leva o foco direto ao número.
+    numeroRef.current?.focus();
+  }
 
   function validar(): boolean {
     const e: Record<string, string> = {};
@@ -62,6 +105,8 @@ export default function CheckoutForm() {
       rua: rua.trim() || undefined,
       numero: numero.trim() || undefined,
       bairro: bairro.trim() || undefined,
+      cidade: cidade.trim() || undefined,
+      uf: uf.trim() || undefined,
       complemento: complemento.trim() || undefined,
       formaPagamento,
       trocoPara: formaPagamento === "Dinheiro" ? trocoPara.trim() : undefined,
@@ -148,38 +193,70 @@ export default function CheckoutForm() {
                 Retirada em {storeConfig.endereco.completo}
               </p>
             ) : (
-              <div className="mt-4 grid grid-cols-2 gap-3">
-                <div className="col-span-2 sm:col-span-1">
+              <div className="mt-4 grid grid-cols-6 gap-3">
+                <div className="col-span-6 sm:col-span-3">
                   <label className="label-base">CEP *</label>
-                  <input
-                    value={cep}
-                    onChange={(e) => setCep(e.target.value)}
-                    className="input-base"
-                    placeholder="13500-000"
-                  />
-                  {erros.cep && <p className="mt-1 text-xs text-alerta">{erros.cep}</p>}
+                  <div className="relative">
+                    <input
+                      value={cep}
+                      inputMode="numeric"
+                      autoComplete="postal-code"
+                      onChange={(e) => onCepChange(e.target.value)}
+                      className="input-base pr-10"
+                      placeholder="13500-000"
+                      maxLength={9}
+                    />
+                    <span className="absolute right-3 top-1/2 -translate-y-1/2">
+                      {cepStatus === "buscando" && (
+                        <Loader2 size={16} className="animate-spin text-glacial" />
+                      )}
+                      {cepStatus === "ok" && (
+                        <CheckCircle2 size={16} className="text-zap" />
+                      )}
+                    </span>
+                  </div>
+                  {erros.cep && (
+                    <p className="mt-1 text-xs text-alerta">{erros.cep}</p>
+                  )}
+                  {cepStatus === "erro" && (
+                    <p className="mt-1 text-xs text-alerta">
+                      CEP não encontrado. Preencha o endereço manualmente.
+                    </p>
+                  )}
+                  {cepStatus === "ok" && (
+                    <p className="mt-1 text-xs text-zap">
+                      Endereço preenchido pelo CEP.
+                    </p>
+                  )}
                 </div>
-                <div className="col-span-2 sm:col-span-1">
+                <div className="col-span-3 sm:col-span-3">
                   <label className="label-base">Número *</label>
                   <input
+                    ref={numeroRef}
                     value={numero}
+                    inputMode="numeric"
                     onChange={(e) => setNumero(e.target.value)}
                     className="input-base"
+                    placeholder="1537"
                   />
                   {erros.numero && (
                     <p className="mt-1 text-xs text-alerta">{erros.numero}</p>
                   )}
                 </div>
-                <div className="col-span-2">
+                <div className="col-span-6">
                   <label className="label-base">Rua *</label>
                   <input
                     value={rua}
+                    autoComplete="address-line1"
                     onChange={(e) => setRua(e.target.value)}
                     className="input-base"
+                    placeholder="Rua, avenida..."
                   />
-                  {erros.rua && <p className="mt-1 text-xs text-alerta">{erros.rua}</p>}
+                  {erros.rua && (
+                    <p className="mt-1 text-xs text-alerta">{erros.rua}</p>
+                  )}
                 </div>
-                <div className="col-span-2 sm:col-span-1">
+                <div className="col-span-6 sm:col-span-3">
                   <label className="label-base">Bairro *</label>
                   <input
                     value={bairro}
@@ -190,7 +267,24 @@ export default function CheckoutForm() {
                     <p className="mt-1 text-xs text-alerta">{erros.bairro}</p>
                   )}
                 </div>
+                <div className="col-span-4 sm:col-span-2">
+                  <label className="label-base">Cidade</label>
+                  <input
+                    value={cidade}
+                    onChange={(e) => setCidade(e.target.value)}
+                    className="input-base"
+                  />
+                </div>
                 <div className="col-span-2 sm:col-span-1">
+                  <label className="label-base">UF</label>
+                  <input
+                    value={uf}
+                    maxLength={2}
+                    onChange={(e) => setUf(e.target.value.toUpperCase())}
+                    className="input-base uppercase"
+                  />
+                </div>
+                <div className="col-span-6">
                   <label className="label-base">Complemento</label>
                   <input
                     value={complemento}

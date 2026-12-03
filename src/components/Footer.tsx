@@ -112,9 +112,9 @@ export default function Footer() {
             © {new Date().getFullYear()} {storeConfig.nome} — Todos os direitos
             reservados.
           </span>
-          <Link href="/admin" className="hover:text-preto">
-            Área administrativa
-          </Link>
+          <span className="text-gray-400">
+            Catálogo online — pedidos pelo WhatsApp
+          </span>
         </div>
       </div>
     </footer>

@@ -25,10 +25,12 @@ export function montarMensagemPedido(
   linhas.push(`*Modalidade:* ${modalidadeTexto}`);
 
   if (dados.modalidade === "entrega") {
+    const cidadeUf = [dados.cidade, dados.uf].filter(Boolean).join(" - ");
     const endereco = [
       dados.rua,
       dados.numero ? `Nº ${dados.numero}` : "",
       dados.bairro,
+      cidadeUf,
       dados.complemento ? `(${dados.complemento})` : "",
       dados.cep ? `CEP ${dados.cep}` : "",
     ]

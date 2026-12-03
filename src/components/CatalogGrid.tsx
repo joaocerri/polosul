@@ -3,8 +3,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { SlidersHorizontal, X } from "lucide-react";
 import ProductCard from "./ProductCard";
-import { carregarProdutos } from "@/lib/produtos-store";
-import type { DepartamentoId, Produto } from "@/lib/types";
+import { produtosSeed } from "@/data/produtos";
+import type { DepartamentoId } from "@/lib/types";
 import { departamentos } from "@/data/departamentos";
 
 type Ordem = "relevancia" | "menor" | "maior" | "novidades";
@@ -16,7 +16,7 @@ interface Props {
 }
 
 export default function CatalogGrid({ departamentoFixo, termoBusca, titulo }: Props) {
-  const [todos, setTodos] = useState<Produto[]>([]);
+  const todos = produtosSeed.filter((p) => p.ativo);
   const [ordem, setOrdem] = useState<Ordem>("relevancia");
   const [dep, setDep] = useState<DepartamentoId | "">(departamentoFixo ?? "");
   const [categoria, setCategoria] = useState("");
@@ -25,10 +25,6 @@ export default function CatalogGrid({ departamentoFixo, termoBusca, titulo }: Pr
   const [variacao, setVariacao] = useState("");
   const [soDisponiveis, setSoDisponiveis] = useState(false);
   const [filtrosAbertos, setFiltrosAbertos] = useState(false);
-
-  useEffect(() => {
-    setTodos(carregarProdutos().filter((p) => p.ativo));
-  }, []);
 
   useEffect(() => {
     if (departamentoFixo) setDep(departamentoFixo);

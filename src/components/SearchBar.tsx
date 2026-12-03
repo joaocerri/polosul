@@ -3,20 +3,15 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Search, X } from "lucide-react";
-import { carregarProdutos } from "@/lib/produtos-store";
+import { produtosSeed } from "@/data/produtos";
 import { formatarPreco } from "@/lib/format";
-import type { Produto } from "@/lib/types";
 
 export default function SearchBar() {
   const router = useRouter();
   const [termo, setTermo] = useState("");
   const [aberto, setAberto] = useState(false);
-  const [produtos, setProdutos] = useState<Produto[]>([]);
+  const produtos = produtosSeed.filter((p) => p.ativo);
   const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    setProdutos(carregarProdutos().filter((p) => p.ativo));
-  }, []);
 
   useEffect(() => {
     function onClick(e: MouseEvent) {
@@ -39,7 +34,8 @@ export default function SearchBar() {
           p.categoria.toLowerCase().includes(q),
       )
       .slice(0, 6);
-  }, [termo, produtos]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [termo]);
 
   function buscar(e?: React.FormEvent) {
     e?.preventDefault();

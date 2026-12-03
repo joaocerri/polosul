@@ -26,9 +26,9 @@ export default function Hero() {
           <span className="badge border border-white/20 bg-white/10 text-white">
             <MapPin size={13} className="mr-1" /> Santa Cruz · Rio Claro - SP
           </span>
-          <h1 className="mt-4 font-display text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">
+          <h1 className="mt-4 font-serif text-5xl font-bold leading-[1.05] tracking-tight sm:text-6xl">
             Moda masculina, feminina e infantil,{" "}
-            <span className="text-glacialClaro">calçados e acessórios</span>.
+            <span className="italic text-glacialClaro">calçados e acessórios</span>.
           </h1>
           <p className="mt-4 max-w-md text-base text-white/80">
             A {storeConfig.nome} é uma loja multimarcas tradicional no bairro

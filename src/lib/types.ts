@@ -63,6 +63,8 @@ export interface DadosCheckout {
   rua?: string;
   numero?: string;
   bairro?: string;
+  cidade?: string;
+  uf?: string;
   complemento?: string;
   formaPagamento: FormaPagamento;
   trocoPara?: string;

@@ -21,7 +21,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/admin", "/checkout", "/busca"],
+        disallow: ["/checkout", "/busca"],
       },
       ...bots.map((bot) => ({ userAgent: bot, allow: "/" })),
     ],

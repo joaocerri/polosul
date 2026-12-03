@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Inter } from "next/font/google";
+import { Plus_Jakarta_Sans, Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import { storeConfig } from "@/config/store.config";
 import { CartProvider } from "@/context/CartContext";
@@ -10,6 +10,11 @@ import CartDrawer from "@/components/CartDrawer";
 const display = Plus_Jakarta_Sans({
   subsets: ["latin"],
   variable: "--font-display",
+  display: "swap",
+});
+const serif = Playfair_Display({
+  subsets: ["latin"],
+  variable: "--font-serif",
   display: "swap",
 });
 const sans = Inter({
@@ -55,7 +60,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="pt-BR" className={`${display.variable} ${sans.variable}`}>
+    <html
+      lang="pt-BR"
+      className={`${display.variable} ${serif.variable} ${sans.variable}`}
+    >
       <body>
         <CartProvider>
           <Header />

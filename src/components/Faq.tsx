@@ -22,7 +22,7 @@ const perguntas = [
 export default function Faq() {
   return (
     <section className="container-base py-12">
-      <h2 className="font-display text-2xl font-extrabold text-preto">
+      <h2 className="font-serif text-3xl font-bold tracking-tight text-preto">
         Perguntas frequentes
       </h2>
       <div className="mt-6 divide-y divide-borda rounded-xl border border-borda">

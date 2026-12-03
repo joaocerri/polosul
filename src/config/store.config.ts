@@ -42,9 +42,6 @@ export interface StoreConfig {
     facebook: { handle: string; url: string };
   };
   pagamentos: string[];
-  admin: {
-    senha: string; // senha simples do painel /admin (demonstração)
-  };
 }
 
 export const storeConfig: StoreConfig = {
@@ -99,9 +96,6 @@ export const storeConfig: StoreConfig = {
     },
   },
   pagamentos: ["PIX", "Cartão de Crédito", "Cartão de Débito", "Dinheiro"],
-  admin: {
-    senha: "polosul2024",
-  },
 };
 
 export const WHATSAPP_URL = `https://wa.me/${storeConfig.contato.whatsapp}`;

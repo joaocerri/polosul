@@ -99,7 +99,7 @@ export default function ProductDetail({ produto }: { produto: Produto }) {
           <span className="text-xs font-medium uppercase tracking-wide text-gray-400">
             {produto.marca}
           </span>
-          <h1 className="mt-1 font-display text-2xl font-extrabold text-preto sm:text-3xl">
+          <h1 className="mt-1 font-serif text-3xl font-bold tracking-tight text-preto sm:text-4xl">
             {produto.nome}
           </h1>
 
