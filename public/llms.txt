@@ -1,0 +1,55 @@
+# Polo Sul - Rio Claro (SP)
+
+> Loja multimarcas tradicional de moda masculina, feminina e infantil, calçados e acessórios no bairro Santa Cruz em Rio Claro - SP, com catálogo digital e finalização direta via WhatsApp (19) 97142-9434.
+
+## Sobre a loja
+
+A Polo Sul é uma loja multimarcas tradicional. O cliente navega pelo catálogo online, filtra por departamento, categoria, marca e tamanho, monta o carrinho e finaliza o pedido pelo WhatsApp. Não há pagamento online: o pedido é enviado já formatado para a loja, que combina retirada ou entrega e a forma de pagamento.
+
+## Localização e contato
+
+- **Endereço:** Rua 8, 1537 - Santa Cruz, Rio Claro - SP, CEP 13500-210
+- **Telefone fixo:** (19) 3534-6168
+- **WhatsApp (pedidos e atendimento):** (19) 97142-9434 (https://wa.me/5519971429434)
+- **Instagram:** @vemprapolosul (https://www.instagram.com/vemprapolosul/)
+- **Facebook:** https://www.facebook.com/vemprapolosul/
+
+## Horário de funcionamento
+
+- Segunda a Sexta: 09:00 às 18:00
+- Sábado: 09:00 às 15:00
+
+## Departamentos e categorias
+
+- **Masculino:** Camisas, Camisetas, Calças, Bermudas, Jaquetas
+- **Feminino:** Blusas, Vestidos, Calças, Saias, Casacos
+- **Infantil:** Conjuntos, Camisetas, Vestidos, Macacões, Shorts
+- **Calçados:** Tênis, Sapatos, Sandálias, Botas, Chinelos
+- **Acessórios:** Bolsas, Cintos, Bonés, Carteiras, Óculos
+
+## Formas de pagamento
+
+PIX, Cartão de Crédito, Cartão de Débito, Dinheiro.
+
+## Produtos em destaque
+
+- Camisa Social Slim Azul — Dudalina, R$ 189,90 — https://joaocerri.github.io/polosul/produto/camisa-social-slim-azul/
+- Jaqueta Jeans Masculina — Colcci, R$ 299,90 — https://joaocerri.github.io/polosul/produto/jaqueta-jeans-masculina/
+- Vestido Midi Floral — Morena Rosa, R$ 259,90 — https://joaocerri.github.io/polosul/produto/vestido-midi-floral/
+- Casaco de Alfaiataria Feminino — Morena Rosa, R$ 349,90 — https://joaocerri.github.io/polosul/produto/casaco-alfaiataria-feminino/
+- Conjunto Infantil de Moletom — Kyly, R$ 119,90 — https://joaocerri.github.io/polosul/produto/conjunto-infantil-moletom/
+- Tênis Casual Masculino Branco — Democrata, R$ 279,90 — https://joaocerri.github.io/polosul/produto/tenis-casual-masculino-branco/
+- Bolsa Transversal Feminina — Santa Lolla, R$ 129,90 — https://joaocerri.github.io/polosul/produto/bolsa-transversal-feminina/
+
+## Como fazer um pedido
+
+1. Acesse o catálogo e escolha os produtos e tamanhos.
+2. Adicione ao carrinho e vá para o checkout.
+3. Informe nome, retirada ou entrega e forma de pagamento.
+4. Clique em enviar: o pedido vai formatado para o WhatsApp (19) 97142-9434.
+
+## Links úteis
+
+- Catálogo: https://joaocerri.github.io/polosul/catalogo/
+- Contato e mapa: https://joaocerri.github.io/polosul/contato/
+- Sitemap: https://joaocerri.github.io/polosul/sitemap.xml

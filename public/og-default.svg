@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#0A0A0A"/>
+  <circle cx="240" cy="160" r="260" fill="#0066CC" opacity="0.28"/>
+  <circle cx="1000" cy="200" r="220" fill="#0EA5E9" opacity="0.22"/>
+  <text x="80" y="180" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="700" fill="#0EA5E9">Santa Cruz · Rio Claro - SP</text>
+  <text x="80" y="300" font-family="Inter, Arial, sans-serif" font-size="92" font-weight="800" fill="#FFFFFF">Polo Sul</text>
+  <text x="80" y="370" font-family="Inter, Arial, sans-serif" font-size="34" fill="#D1D5DB">Moda masculina, feminina e infantil,</text>
+  <text x="80" y="415" font-family="Inter, Arial, sans-serif" font-size="34" fill="#D1D5DB">calçados e acessórios.</text>
+  <text x="80" y="520" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="700" fill="#25D366">Pedidos pelo WhatsApp (19) 97142-9434</text>
+</svg>
