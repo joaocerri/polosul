@@ -16,7 +16,7 @@ export default function Footer() {
     <footer className="mt-16 border-t border-borda bg-gelo">
       <div className="container-base grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-4">
         <div>
-          <Logo />
+          <Logo withText={false} />
           <p className="mt-4 max-w-xs text-sm text-grafite">
             {storeConfig.segmento} no bairro {storeConfig.endereco.bairro}, em{" "}
             {storeConfig.endereco.cidade} - {storeConfig.endereco.estado}.

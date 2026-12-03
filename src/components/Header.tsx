@@ -53,7 +53,7 @@ export default function Header() {
           {menuAberto ? <X size={22} /> : <Menu size={22} />}
         </button>
 
-        <Logo />
+        <Logo withText={false} />
 
         <div className="hidden flex-1 md:block">
           <SearchBar />

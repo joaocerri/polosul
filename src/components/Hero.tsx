@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, MessageCircle, MapPin } from "lucide-react";
 import { WHATSAPP_URL, storeConfig } from "@/config/store.config";
 
@@ -14,6 +15,14 @@ export default function Hero() {
       />
       <div className="container-base relative grid gap-8 py-16 md:grid-cols-2 md:items-center md:py-24">
         <div>
+          <Image
+            src="/logo-branco.png"
+            alt="Logo Polo Sul"
+            width={120}
+            height={120}
+            className="mb-5 h-20 w-20 object-contain"
+            priority
+          />
           <span className="badge border border-white/20 bg-white/10 text-white">
             <MapPin size={13} className="mr-1" /> Santa Cruz · Rio Claro - SP
           </span>
