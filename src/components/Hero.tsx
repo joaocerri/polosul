@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, MessageCircle, MapPin } from "lucide-react";
 import { WHATSAPP_URL, storeConfig } from "@/config/store.config";
+import { asset } from "@/lib/asset";
 
 export default function Hero() {
   return (
@@ -16,7 +17,7 @@ export default function Hero() {
       <div className="container-base relative grid gap-8 py-16 md:grid-cols-2 md:items-center md:py-24">
         <div>
           <Image
-            src="/logo-branco.png"
+            src={asset("/logo-branco.png")}
             alt="Logo Polo Sul"
             width={120}
             height={120}

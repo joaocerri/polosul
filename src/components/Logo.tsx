@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { storeConfig } from "@/config/store.config";
+import { asset } from "@/lib/asset";
 
 /**
  * Logo oficial da Polo Sul.
@@ -14,7 +15,9 @@ export default function Logo({
   variant?: "preto" | "branco";
   withText?: boolean;
 }) {
-  const src = variant === "branco" ? "/logo-branco.png" : "/logo-preto.png";
+  const src = asset(
+    variant === "branco" ? "/logo-branco.png" : "/logo-preto.png",
+  );
   return (
     <Link
       href="/"
