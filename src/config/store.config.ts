@@ -51,9 +51,9 @@ export const storeConfig: StoreConfig = {
     "Loja multimarcas tradicional de moda masculina, feminina e infantil, calçados e acessórios",
   descricaoCurta:
     "Loja multimarcas tradicional no bairro Santa Cruz, em Rio Claro - SP. Monte seu pedido no catálogo online e finalize direto pelo WhatsApp.",
-  // URL pública. No GitHub Pages fica em https://<usuario>.github.io/<repo>.
-  // Troque para um domínio próprio se configurar um em Settings > Pages.
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://joaocerri.github.io/polosul",
+  // URL pública. Na Vercel, defina NEXT_PUBLIC_SITE_URL em
+  // Settings > Environment Variables (ex: https://polosul.vercel.app ou domínio próprio).
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://polosul.vercel.app",
   endereco: {
     rua: "Rua 8",
     numero: "1537",

@@ -10,3 +10,9 @@ npm-debug.log*
 /.vercel
 *.tsbuildinfo
 next-env.d.ts
+
+# Painel admin LOCAL — não vai para a Vercel (uso só em npm run dev).
+# O catálogo (src/data/produtos.json) SOBE normalmente; só o painel é ignorado.
+/src/app/admin/
+/src/app/api/admin/
+/src/components/admin/

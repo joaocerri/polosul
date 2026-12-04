@@ -1,28 +1,20 @@
 /**
- * Export estático. Gera a pasta `out/` com arquivos prontos para upload
- * em qualquer hospedagem (Netlify, Vercel, Hostinger, S3, GitHub Pages...).
+ * Deploy na Vercel (Next.js com servidor). Sem export estático e sem basePath:
+ * o site é servido na raiz do domínio.
  *
- * URL / basePath:
- * - Padrão: VAZIO. Serve o site na RAIZ do domínio (seudominio.com/).
- *   É o caso de upload direto da pasta out/ para a hospedagem.
- * - Em subpasta (ex: GitHub Pages em /polosul): defina a variável de ambiente
- *   BASE_PATH="/polosul" antes do build. O workflow do Pages já faz isso.
+ * O painel admin (rota /admin) é só para uso LOCAL (npm run dev): ele grava
+ * src/data/produtos.json pela API route /api/admin/produtos, que só funciona em
+ * desenvolvimento. Esses arquivos ficam no .gitignore e não vão para a Vercel.
  */
-const basePath = (process.env.BASE_PATH ?? "").replace(/\/$/, "");
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  output: "export",
   reactStrictMode: true,
-  trailingSlash: true,
-  basePath: basePath || undefined,
-  assetPrefix: basePath ? `${basePath}/` : undefined,
   images: {
-    // Hospedagem estática não tem otimizador de imagens: servimos sem otimização.
-    unoptimized: true,
-  },
-  env: {
-    NEXT_PUBLIC_BASE_PATH: basePath,
+    remotePatterns: [
+      { protocol: "https", hostname: "images.unsplash.com" },
+      { protocol: "https", hostname: "picsum.photos" },
+    ],
   },
 };
 
